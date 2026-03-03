@@ -38,11 +38,6 @@ RUN pecl install amqp && docker-php-ext-enable amqp
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Install Symfony CLI (optional, helpful for local dev)
-RUN curl -sS https://get.symfony.com/cli/installer | bash && \
-    mv /root/.symfony*/bin/symfony /usr/local/bin/symfony && \
-    rm -rf /root/.symfony*
-
 # Copy and prepare entrypoint (as root, before user switch)
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
