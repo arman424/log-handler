@@ -1,0 +1,16 @@
+framework:
+    messenger:
+        transports:
+            rabbitmq:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    exchange:
+                        name: logs
+                        type: direct
+                    queues:
+                        logs.ingest:
+                            binding_keys: ['logs.ingest']
+                            arguments:
+                                x-max-priority: 10
+        routing:
+            'App\Message\LogMessage': rabbitmq
